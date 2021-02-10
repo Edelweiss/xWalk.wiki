@@ -44,31 +44,31 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
 * XQuery URL: `file:/absolute/path/to/xwalk/trunk/getHgvId.xql`
 * Transformator: Saxon-HE
 * Parameters:
-  * hgvMetaEpiDoc = /Volumes/Admin/idp.data/HGV_meta_EpiDoc ''readonly''
+  * hgvMetaEpiDoc = /Volumes/Admin/idp.data/HGV_meta_EpiDoc _readonly_
 
 **Update Place Refs**
 * XML URL: `file:/absolute/path/to/xwalk/trunk/HGVmeta_to_EpiDoc/data/void.xml`
 * XQuery URL: `file:/absolute/path/to/xwalk/trunk/getPlaceRef.xql`
 * Transformator: Saxon-HE
 * Parameters:
-  * hgvMetaEpiDoc = /Volumes/Admin/idp.data/HGV_meta_EpiDoc ''readonly''
+  * hgvMetaEpiDoc = /Volumes/Admin/idp.data/HGV_meta_EpiDoc _readonly_
 
 **Split**
 * XML URL: `${currentFileURL}` (dummy entry, appropriate input files will be selected lateron)
 * XSL URL: `file:/absolute/path/to/xwalk/trunk/HGVmeta_to_EpiDoc/divide.xsl`
 * Transformator: Saxon-HE
 * Parameters:
-  * splitDirectory = ../split ''output directory for split files''
+  * splitDirectory = ../split _output directory for split files_
 
 **Conversion**
 * XML URL: `${currentFileURL}` (dummy file, will be replaced by split files)
 * XSL URL: `file:/absolute/path/to/xwalk/trunk/HGVmeta_to_EpiDoc/HGVmeta-converter.xsl`
 * Transformator: Saxon-EE
 * Parameters:
-  * fileMentionedDates = `/Volumes/Admin/idp.data/HGV_metadata/XML_dump/MentionedDates.xml` ''readonly''
-  * fileNomeList = `/Volumes/Admin/idp.data/HGV_metadata/XML_dump/nomeList.xml` ''readonly''
-  * fileRepository = `/Volumes/Admin/idp.data` ''readonly''
-  * outputPath = `../../HGV_meta_EpiDoc` ''output directory for EpiDoc XML files''
+  * fileMentionedDates = `/Volumes/Admin/idp.data/HGV_metadata/XML_dump/MentionedDates.xml` _readonly_
+  * fileNomeList = `/Volumes/Admin/idp.data/HGV_metadata/XML_dump/nomeList.xml` _readonly_
+  * fileRepository = `/Volumes/Admin/idp.data` _readonly_
+  * outputPath = `../../HGV_meta_EpiDoc` _output directory for EpiDoc XML files_
   * process = new (new, modified, all)
 
 ## Transformation process
@@ -89,12 +89,12 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
 **Split-Scenario**
 * Choose `HGV.xml` from your Oxygen projects's idp.data repository
 * Right click → Transform → Configure Transformation Scenario
-* Run ''Split'' scenario
+* Run _Split_ scenario
 
 **Conversion-Scenario**
 * Choose `split` directory from your Oxygen projects's idp.data repository
 * Right click → Transform → Configure Transformation Scenario
-* Run ''Conversion'' scenario (set `process` parameter to `new`, `modified` or `all`)
+* Run _Conversion_ scenario (set `process` parameter to `new`, `modified` or `all`)
 
 **Clean-up**
 * Delete `split` directory
