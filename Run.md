@@ -8,3 +8,28 @@ Run xWalk
   * produces ca. 60 split files and 60 intermediate files (numbered from HGV1.xml to HGV66.xml plus one duplicates.xml)
   * does the conversion for both new and modified files by default
 * push new and modified contents of idp.data folder `HGV_meta_EpiDoc` to github
+
+## Summary
+
+_assuming xWalk has been installed in a folder called ~/projects/xWalk_
+
+    cd ~/data/idp.data/papyri/master; git fetch; git merge papyri/master;
+    cd ~/data/idp.data/papyri/xwalk; git fetch; git merge papyri/master; git push papyri xwalk_ossiriand:xwalk
+
+    [EXPORT FILEMAKER XML to ~/projects/xWalk/data/HGV.xml]
+
+    cd ~/projects/xwalk/
+    xWalk.py new
+
+    cd ~/data/idp.data/papyri/xwalk
+    git add HGV_meta_EpiDoc
+    git commit -m 'HGV xwalk new files (fmp12)' HGV_meta_EpiDoc
+
+    cd ~/projects/xwalk/
+    xWalk.py modified
+
+    cd ~/data/idp.data/papyri/xwalk
+    git add HGV_meta_EpiDoc
+    git commit -m 'HGV xwalk modified files (fmp12)' HGV_meta_EpiDoc
+
+    git push papyri xwalk_ossiriand:xwalk
