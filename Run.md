@@ -80,7 +80,7 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
   * `java -Xms512m -Xmx1536m net.sf.saxon.Query -q:../getPlaceRef.xql > data/placeRef.xml hgvMetaEpiDoc=/Users/Admin/idp.data/HGV_meta_EpiDoc`
 * Fetch latest version of **idp.data** from github for readonly repository (idp.data) as well as for the working branch (idp.data_xwalk)
   * `cd idp.data && git fetch && git merge origin/master`
- * `cd idp.data_walk && git fetch && git merge origin/master && git push origin xwalk_papyrillio:xwalk`
+  * `cd idp.data_walk && git fetch && git merge origin/master && git push origin xwalk_papyrillio:xwalk`
 * **Export HGV FileMaker** → XML (all records, all fields, UTF-8)
   * Place HGV FileMaker XML dump into import directory (`idp.data/HGV_metadata/XML_dump/HGV.xml`)
 * Create empty folder for **split** files in `idp.data`
