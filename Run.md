@@ -14,17 +14,13 @@
 ./xWalk.sh new
 ./xWalk.sh modified
 ```
-  * or call xslt script directly to invoke the transformation
-```shell
-java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods&PROCESS=new
-```
-calling the script directly allows you to modify a set of parameters:
-  * PROCESS new|modified|all
-  * DATA_DIRECTORY ../data
-  * IDP_MASTER" select="concat($DATA_DIRECTORY, '/idp.data/papyri/master')"/>
-  * IDP_XWALK" select="concat($DATA_DIRECTORY, '/idp.data/papyri/xWalk')"/>
-  * FODS_DOCUMENT" select="concat($DATA_DIRECTORY, '/HGV.fods')"/>
-  * FODS_TABLE" select="'hgv'"/>
+  * or call xslt script directly to invoke the transformation `java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods&PROCESS=new` which all allows you to modify a set of parameters:
+    * PROCESS new|modified|all
+    * DATA_DIRECTORY ../data
+    * IDP_MASTER" select="concat($DATA_DIRECTORY, '/idp.data/papyri/master')"/>
+    * IDP_XWALK" select="concat($DATA_DIRECTORY, '/idp.data/papyri/xWalk')"/>
+    * FODS_DOCUMENT" select="concat($DATA_DIRECTORY, '/HGV.fods')"/>
+    * FODS_TABLE" select="'hgv'"/>
     
     <xsl:param name="fileNomeList" select="concat($IDP_MASTER, '/HGV_metadata/XML_dump/nomeList.xml')"  as="xs:string"/> <!-- nome list lookup file -->
     <xsl:param name="placeRef" select="'../data/placeRef.xml'"  as="xs:string"/>
