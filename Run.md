@@ -36,14 +36,14 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
     [PLACE FODS FILE WITH DATA IN TAB »hgv« IN XWALK’S DATA FOLDER, ~/projects/xWalk/data/HGV.xml]
 
     cd ~/projects/xwalk/
-    xWalk.py new
+    ./xWalk.sh new
 
     cd ~/projects/xWalk/data/idp.data/papyri/xwalk
     git add HGV_meta_EpiDoc
     git commit -m 'HGV xwalk new files (fods)' HGV_meta_EpiDoc
 
     cd ~/projects/xwalk/
-    xWalk.py modified
+    ./xWalk.sh modified
 
     cd ~/projects/xWalk/data/idp.data/papyri/xwalk
     git add HGV_meta_EpiDoc
