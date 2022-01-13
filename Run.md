@@ -18,28 +18,39 @@
 ```shell
 java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods&PROCESS=new
 ```
+calling the script directly allows you to modify a set of parameters:
+  * PROCESS new|modified|all
+  * DATA_DIRECTORY ../data
+  * IDP_MASTER" select="concat($DATA_DIRECTORY, '/idp.data/papyri/master')"/>
+  * IDP_XWALK" select="concat($DATA_DIRECTORY, '/idp.data/papyri/xWalk')"/>
+  * FODS_DOCUMENT" select="concat($DATA_DIRECTORY, '/HGV.fods')"/>
+  * FODS_TABLE" select="'hgv'"/>
+    
+    <xsl:param name="fileNomeList" select="concat($IDP_MASTER, '/HGV_metadata/XML_dump/nomeList.xml')"  as="xs:string"/> <!-- nome list lookup file -->
+    <xsl:param name="placeRef" select="'../data/placeRef.xml'"  as="xs:string"/>
+    <xsl:param name="hgvId" select="'../data/hgvId.xml'"  as="xs:string"/>
 * push new and modified contents of idp.data folder `HGV_meta_EpiDoc` to github
 
 ## Summary
 
 _assuming xWalk has been installed in a folder called ~/projects/xWalk_
 
-    cd ~/projects/xWalk/idp.data/papyri/master; git fetch papyri; git merge papyri/master;
-    cd ~/projects/xWalk/idp.data/papyri/xwalk; git fetch papyri; git merge papyri/master; git push papyri xwalk_papy:xwalk
+    cd ~/projects/xWalk/data/idp.data/papyri/master; git fetch papyri; git merge papyri/master;
+    cd ~/projects/xWalk/data/idp.data/papyri/xwalk; git fetch papyri; git merge papyri/master; git push papyri xwalk_papy:xwalk
 
     [PLACE FODS FILE IN DATA FOLDER ~/projects/xWalk/data/HGV.xml]
 
     cd ~/projects/xwalk/
     xWalk.py new
 
-    cd ~/projects/xWalk/idp.data/papyri/xwalk
+    cd ~/projects/xWalk/data/idp.data/papyri/xwalk
     git add HGV_meta_EpiDoc
     git commit -m 'HGV xwalk new files (fods)' HGV_meta_EpiDoc
 
     cd ~/projects/xwalk/
     xWalk.py modified
 
-    cd ~/projects/xWalk/idp.data/papyri/xwalk
+    cd ~/projects/xWalk/data/idp.data/papyri/xwalk
     git add HGV_meta_EpiDoc
     git commit -m 'HGV xwalk modified files (fods)' HGV_meta_EpiDoc
 
