@@ -33,7 +33,7 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
     cd ~/projects/xWalk/data/idp.data/papyri/master; git fetch papyri; git merge papyri/master;
     cd ~/projects/xWalk/data/idp.data/papyri/xwalk; git fetch papyri; git merge papyri/master; git push papyri xwalk_papy:xwalk
 
-    [PLACE FODS FILE IN DATA FOLDER ~/projects/xWalk/data/HGV.xml]
+    [PLACE FODS FILE WITH DATA IN TAB »hgv« IN XWALK’S DATA FOLDER, ~/projects/xWalk/data/HGV.xml]
 
     cd ~/projects/xwalk/
     xWalk.py new
