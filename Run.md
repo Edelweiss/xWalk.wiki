@@ -14,17 +14,16 @@
 ./xWalk.sh new
 ./xWalk.sh modified
 ```
-  * or call xslt script directly to invoke the transformation `java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods&PROCESS=new` which all allows you to modify a set of parameters:
-    * PROCESS new|modified|all
-    * DATA_DIRECTORY ../data
-    * IDP_MASTER" select="concat($DATA_DIRECTORY, '/idp.data/papyri/master')"/>
-    * IDP_XWALK" select="concat($DATA_DIRECTORY, '/idp.data/papyri/xWalk')"/>
-    * FODS_DOCUMENT" select="concat($DATA_DIRECTORY, '/HGV.fods')"/>
-    * FODS_TABLE" select="'hgv'"/>
-    
-    <xsl:param name="fileNomeList" select="concat($IDP_MASTER, '/HGV_metadata/XML_dump/nomeList.xml')"  as="xs:string"/> <!-- nome list lookup file -->
-    <xsl:param name="placeRef" select="'../data/placeRef.xml'"  as="xs:string"/>
-    <xsl:param name="hgvId" select="'../data/hgvId.xml'"  as="xs:string"/>
+  * or call xslt script directly to invoke the transformation `java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=../data/HGV2.fods&FODS_TABLE=hgv2&PROCESS=new` which all allows you to modify a set of parameters:
+    * **PROCESS** new|modified|all
+    * **DATA_DIRECTORY** ../data
+    * **IDP_MASTER** ../data/idp.data/papyri/master
+    * **IDP_XWALK** ../data/idp.data/papyri/xWalk
+    * **FODS_DOCUMENT** ../data/HGV.fods
+    * **FODS_TABLE** hgv
+    * **fileNomeList** ../data/idp.data/papyri/master/HGV_metadata/XML_dump/nomeList.xml
+    * **placeRef** ../data/placeRef.xml
+    * **hgvId** ../data/hgvId.xml
 * push new and modified contents of idp.data folder `HGV_meta_EpiDoc` to github
 
 ## Summary
