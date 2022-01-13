@@ -1,26 +1,23 @@
 # Run xWalk (Google Sheets / FODS)
 
 * update [idp.data](https://github.com/papyri/idp.data) branches `master` and `xwalk`
-* prepare hgv data in a Google Sheet
-https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=0
-* 
-  * in Google Sheets navigate to menu entry ```File > Download > Comma Separated Values (.csv)``` to save the table »hgv« in CSV format
+* prepare hgv data in a [Google Sheet](https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=0)
+* convert the Google Sheet to FODS and save in xWalk’s data directory
+  * in Google Sheets, navigate to menu entry ```File > Download > Comma Separated Values (.csv)``` to save the table »hgv« in CSV format
   * open the CSV file in Libre Office, rename the tab to »hgv«, and save the document in FODS format in the xWalk’s data folder ```~/projects/xwalk/data``` by the name of ```HGV.fods```
-* run conversion script `xWalk.sh [modified|new]`
-  * run shell script, which also updates git repositories as well as the lists of known HGV numbers and geo references
+* run conversion script `xWalk.sh [modified|new]` (`new` will only processes only TM numbers that are not yet part of idp.data, producing new HGV files; `modified` won’t produce any new files, only updates already existing HGV files; defaults to `both`)
+  * updates `master` and `xwalk` branch of the idp.data repository (`git fetch papyri & git merge papyri/master`)
+  * updates list of all HGV ids currently known to idp.data (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getHgvId.xql > data/hgvId.xml`)
+  * updates list of all place ref URIs currently used by HGV (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getPlaceRef.xql > data/placeRef.xml`)
 ```bash
 ./xWalk.sh
 ./xWalk.sh new
 ./xWalk.sh modified
 ```
-  * or call xslt script directly to do nothing but the transformation
+  * or call xslt script directly to invoke the transformation
 ```shell
-java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods
+java -Xms512m -Xmx1536m net.sf.saxon.Transform -l -o:HGV.xml -it:FODS -xsl:xsl/xWalk.xsl HGV=data/HGV.fods&PROCESS=new
 ```
-  * updates list of all HGV ids currently known to idp.data (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getHgvId.xql > data/hgvId.xml`)
-  * updates list of all place ref URIs currently used by HGV (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getPlaceRef.xql > data/placeRef.xml`)
-  * produces ca. 60 split files and 60 intermediate files (numbered from HGV1.xml to HGV66.xml plus one duplicates.xml)
-  * does the conversion for both new and modified files by default
 * push new and modified contents of idp.data folder `HGV_meta_EpiDoc` to github
 
 ## Summary
