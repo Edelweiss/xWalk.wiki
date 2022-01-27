@@ -1,5 +1,31 @@
 # NEU*** Run xWalk (Google Sheets / FODS)
 
+## Schnellreferenz
+* **ipd.data** updaten
+```bash
+update_git_repositories.sh
+```
+* **FODS** mit Tab `hgv` unter ```~/projects/xwalk/data/HGV.fods``` speichern
+* **xWalk** durchführen
+```bash
+cd ~/projects/xWalk
+ENTWEDER
+./xWalk.sh new
+ODER
+./xWalk.sh modified
+```
+* nach **ipd.data** committen und pushen
+```bash
+cd ~/projects/xWalk/data/idp.data/papyri/xwalk
+git add HGV_meta_EpiDoc
+ENTWEDER
+git commit -m 'HGV xwalk new files (fods)' HGV_meta_EpiDoc
+ODER
+git commit -m 'HGV xwalk modified files (fods)' HGV_meta_EpiDoc
+git push papyri xwalk_papy:xwalk
+```
+## Schritte im Detail
+
 * update [idp.data](https://github.com/papyri/idp.data) branches `master` and `xwalk`
 * prepare hgv data in a [Google Sheet](https://docs.google.com/spreadsheets/d/12z4_rcNBrg-azyKu8DLfYbbOmr9tXrZMjZW2md7e2X4/edit#gid=0)
 * convert the Google Sheet to FODS and save in xWalk’s data directory
@@ -10,6 +36,7 @@
   * updates list of all HGV ids currently known to idp.data (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getHgvId.xql > data/hgvId.xml`)
   * updates list of all place ref URIs currently used by HGV (`java -Xms512m -Xmx1536m net.sf.saxon.Query -q:xql/getPlaceRef.xql > data/placeRef.xml`)
 ```bash
+cd ~/projects/xWalk
 ./xWalk.sh
 ./xWalk.sh new
 ./xWalk.sh modified
@@ -29,7 +56,7 @@
 ## Summary
 
 _assuming xWalk has been installed in a folder called ~/projects/xWalk_
-
+```bash
     cd ~/projects/xWalk/data/idp.data/papyri/master; git fetch papyri; git merge papyri/master;
     cd ~/projects/xWalk/data/idp.data/papyri/xwalk; git fetch papyri; git merge papyri/master; git push papyri xwalk_papy:xwalk
 
@@ -50,7 +77,7 @@ _assuming xWalk has been installed in a folder called ~/projects/xWalk_
     git commit -m 'HGV xwalk modified files (fods)' HGV_meta_EpiDoc
 
     git push papyri xwalk_papy:xwalk
-
+```
 
 ***
 FROM HERE ON ONLY OLD STUFF
