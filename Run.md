@@ -1,6 +1,6 @@
 # NEU*** Run xWalk (Google Sheets / FODS)
 
-## Schnellreferenz
+## Schnellrezept
 * **ipd.data** updaten
 ```bash
 update_git_repositories.sh
