@@ -24,6 +24,10 @@ ODER
 git commit -m 'HGV xwalk modified files (fods)' HGV_meta_EpiDoc
 git push papyri xwalk_papy:xwalk
 ```
+* pull request
+
+[Papyri’s  xWalk branch on github](https://github.com/papyri/idp.data/tree/xwalk)
+
 ## Schritte im Detail
 
 * update [idp.data](https://github.com/papyri/idp.data) branches `master` and `xwalk`
