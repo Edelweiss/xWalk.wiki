@@ -28,6 +28,15 @@ git push papyri xwalk_papy:xwalk
 
 [Papyri’s  xWalk branch on github](https://github.com/papyri/idp.data/tree/xwalk)
 
+### Weitere Schritte
+* HGV Aquila MarioDB updaten
+
+wie’s geht steht im [HGV-Wiki](https://github.com/Edelweiss/hgv/wiki/Database)
+
+* HGV.Texte statische HTML-Seiten updaten
+
+hilfreiche Infos dazu gibt es im HGV.[HGV.Texte-Wiki](https://github.com/Edelweiss/hgv/wiki/Database)
+
 ## Schritte im Detail
 
 * update [idp.data](https://github.com/papyri/idp.data) branches `master` and `xwalk`
