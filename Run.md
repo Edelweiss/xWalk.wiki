@@ -35,7 +35,7 @@ wie’s geht steht im [HGV-Wiki](https://github.com/Edelweiss/hgv/wiki/Database)
 
 * HGV.Texte statische HTML-Seiten updaten
 
-hilfreiche Infos dazu gibt es im HGV.[HGV.Texte-Wiki](https://github.com/Edelweiss/hgv/wiki/Database)
+hilfreiche Infos dazu gibt es im HGV.[HGV.Texte-Wiki](https://github.com/Edelweiss/hgv.texte/wiki)
 
 ## Schritte im Detail
 
