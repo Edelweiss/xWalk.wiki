@@ -1,4 +1,4 @@
-# NEU*** Run xWalk (Google Sheets / FODS)
+# Run xWalk (Google Sheets / FODS)
 
 ## Schnellrezept
 * **ipd.data** updaten
