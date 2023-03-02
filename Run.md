@@ -5,7 +5,7 @@
 ```bash
 update_git_repositories.sh
 ```
-* **FODS** mit Tab `hgv` unter ```~/projects/xwalk/data/HGV.fods``` speichern
+* **FODS** mit Tab `hgv` unter ```~/projects/xWalk/data/HGV.fods``` speichern
 * **xWalk** durchführen
 ```bash
 cd ~/projects/xWalk
